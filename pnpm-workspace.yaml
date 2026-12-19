@@ -1,0 +1,10 @@
+# pnpm 11 はビルドスクリプトの許可を package.json の `pnpm.onlyBuiltDependencies` から読まなくなった
+# （11.15 が "The pnpm field in package.json is no longer read" と警告する）ので、ここに置く。
+# 許さないと `pnpm install` が ERR_PNPM_IGNORED_BUILDS で落ち、deploy まで進めない。
+#
+# 単一パッケージなので `packages:` は空にする（省くと pnpm 10 の --frozen-lockfile が落ちた）。
+packages: []
+
+# esbuild は vite と scripts/build-api.mjs が使う本体。ネイティブのバイナリを置くのに postinstall が要る
+allowBuilds:
+  esbuild: true

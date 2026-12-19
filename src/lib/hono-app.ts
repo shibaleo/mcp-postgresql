@@ -95,8 +95,10 @@ const v1 = new Hono<Env>()
     if (!result) {
       // RFC 9728 §5.1: include resource_metadata so MCP clients can
       // discover the authorization server and start the OAuth flow.
+      // 宛先に path があるので `/.well-known/` は **host と path の間**（§3.1）。
+      // `/api/v1/.well-known/...` を案内すると Claude が 404 を踏んで OAuth が始まらない
       const appUrl = getAppUrl(c.req.raw);
-      const resourceMetadata = `${appUrl}/api/v1/.well-known/oauth-protected-resource`;
+      const resourceMetadata = `${appUrl}/.well-known/oauth-protected-resource/api/v1/mcp`;
       return c.json(
         { error: "Unauthorized" },
         401,
@@ -136,10 +138,11 @@ const v1 = new Hono<Env>()
  *   - /api/v1/* → v1 (everything else)
  *   - /.well-known/* → wellKnown (apex-level OAuth discovery)
  *
- * The apex mount is essential: Claude.ai constructs the authorization
- * server metadata URL from the issuer (which we declare as our root
- * domain), so it fetches `https://postgresql.mcp.shibaleo.uk/.well-known/...`.
- * Without the apex mount that path falls through to the SPA HTML.
+ * The apex mount is essential: RFC 9728 §3.1 puts `/.well-known/` between the
+ * host and the resource's path, so the canonical metadata URL is
+ * `https://postgresql.mcp.shibaleo.uk/.well-known/oauth-protected-resource/api/v1/mcp`.
+ * Without the apex mount that path falls through to the SPA HTML and the
+ * client never finds the authorization server.
  */
 const app = new Hono()
   .route("/.well-known", wellKnown)

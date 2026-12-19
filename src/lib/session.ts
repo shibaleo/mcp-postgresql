@@ -198,7 +198,7 @@ const app = new Hono()
     });
     if ("error" in r) return loginError(c, `exchange_${r.error}`);
     if (!r.refresh_token) return loginError(c, "no_refresh_token");
-    // 通らないセッションを作らない（tid の無い利用者 = このファミリーの利用者でない）
+    // 通らないセッションを作らない（この MCP の宛先で、人のトークンでなければ弾く）
     if (!(await isConsoleToken(r.access_token))) {
       await revoke(r.refresh_token);
       return loginError(c, "no_user");

@@ -11,7 +11,7 @@ import { getAppUrl } from "@/lib/app-url";
 import { AUTH0_ISSUER, peekIssuer, verifyAuth0AccessToken } from "@/lib/auth0";
 import { SESSION_AUDIENCE } from "@/lib/session";
 
-// 画面に出す持ち主の表示（/me）。誰が通るかは Auth0 の tid で決まる（auth0.ts）
+// 画面に出す持ち主の表示（/me）。誰が通るかは Auth0 の issuer と宛先（aud）で決まる（auth0.ts）
 export const OWNER_EMAIL = "shiba.dog.leo.private@gmail.com";
 
 export interface AuthResult {

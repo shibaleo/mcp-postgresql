@@ -66,7 +66,8 @@ dotenv -e .env.local -- bws run --project-id <dev-project-id> -- <cmd>
 
 ## インフラ
 
-- **Neon**: data-drills / data-meals と同一の共有 hub `royal-frost-48342064`（us-west-2, pg17）。
+- **Neon**: 専用の project **`remote-pg`（`rough-meadow-18134770`。us-west-2, pg17, 0.25 CU）**。2026-12-22 に旧い共有 hub `royal-frost-48342064`
+  （regulus の旧本番。読み取り専用にした）から `mcp_postgresql` を写した。以下の行（同居・ブランチ）は共有 hub の頃の記述。
   レジストリは `mcp_postgresql` スキーマ（`data_drills` / `data_meals` / `data_memory` と同居）。
   dev=`development` ブランチ / prod=`production` ブランチ。接続文字列は各バケツの
   `DATABASE_URL` と同一（スキーマ修飾 `mcp_postgresql.connections` でアクセスするので分離される）。
